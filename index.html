@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Profile VIP</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: radial-gradient(circle at top, #ff2e63, #252a34);
+        font-family: "Poppins", sans-serif;
+        overflow: hidden;
+        color: white;
+    }
+
+    /* Hiệu ứng lấp lánh */
+    .sparkle {
+        position: fixed;
+        width: 4px;
+        height: 4px;
+        background: white;
+        border-radius: 50%;
+        animation: spark 2s infinite linear;
+        opacity: 0.8;
+    }
+    @keyframes spark {
+        from {transform: translateY(0); opacity: 1;}
+        to {transform: translateY(-900px); opacity: 0;}
+    }
+
+    .card {
+        width: 90%;
+        max-width: 430px;
+        background: rgba(255,255,255,0.12);
+        backdrop-filter: blur(15px);
+        border-radius: 28px;
+        padding: 30px;
+        text-align: center;
+        box-shadow: 0 0 30px rgba(255,255,255,0.3);
+        animation: fadeIn 0.8s ease;
+        z-index: 10;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(25px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .avatar {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 6px solid rgba(255,255,255,0.8);
+        box-shadow: 0 0 30px rgba(255,255,255,0.9);
+        animation: rotate 6s linear infinite;
+    }
+
+    /* avatar xoay */
+    @keyframes rotate {
+        from { transform: rotate(0); }
+        to { transform: rotate(360deg); }
+    }
+
+    /* chữ gõ */
+    #typing {
+        font-size: 20px;
+        margin-top: 12px;
+        height: 30px;
+        font-weight: 600;
+        color: #ffecec;
+        text-shadow: 0 0 10px rgba(255,200,200,0.9);
+        letter-spacing: 1px;
+    }
+
+    .btns {
+        margin-top: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .btn {
+        padding: 13px;
+        width: 100%;
+        border: none;
+        border-radius: 14px;
+        font-size: 17px;
+        color: white;
+        cursor: pointer;
+        font-weight: 700;
+        transition: 0.25s transform, 0.25s filter;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .btn:hover {
+        transform: scale(1.05);
+        filter: brightness(1.15);
+    }
+
+    .tiktok { background: #000000; }
+    .facebook { background: #146fe6; }
+
+    /* Các khung mô tả (giống kiểu tiktok/fb nhưng nhỏ hơn) */
+    .labels {
+        margin-top: 16px;
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .label {
+        padding: 10px 14px;
+        border-radius: 12px;
+        background: rgba(255,255,255,0.06);
+        border: 2px solid rgba(255,255,255,0.12);
+        min-width: 120px;
+        text-align: center;
+        font-weight: 800;
+        font-size: 14px;
+        color: #fff;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+        transition: 0.18s transform, 0.18s box-shadow;
+    }
+
+    .label:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 26px rgba(0,0,0,0.45);
+    }
+
+    /* Tạo style riêng cho từng label để giống "branding" */
+    .label.super { background: linear-gradient(90deg, rgba(255,46,99,0.18), rgba(37,42,52,0.12)); border-color: rgba(255,46,99,0.35); }
+    .label.lot { background: linear-gradient(90deg, rgba(0,0,0,0.18), rgba(255,255,255,0.02)); border-color: rgba(255,255,255,0.12); }
+    .label.bad { background: linear-gradient(90deg, rgba(20,111,230,0.12), rgba(37,42,52,0.08)); border-color: rgba(20,111,230,0.28); }
+
+    /* Responsive nhỏ */
+    @media (max-width: 360px) {
+        .avatar { width: 120px; height: 120px; }
+        .label { min-width: 100px; padding: 8px 10px; font-size: 13px; }
+    }
+
+</style>
+</head>
+
+<body>
+
+<!-- Lấp lánh random -->
+<script>
+for (let i = 0; i < 40; i++) {
+    let s = document.createElement("div");
+    s.classList.add("sparkle");
+    s.style.left = Math.random() * 100 + "vw";
+    s.style.top = Math.random() * 100 + "vh";
+    s.style.animationDuration = (1 + Math.random() * 2) + "s";
+    document.body.appendChild(s);
+}
+</script>
+
+<div class="card">
+
+    <!-- ẢNH AVT MỚI -->
+    <img class="avatar" src="https://sf-static.upanhlaylink.com/img/image_20251212e2252129235fdf336953076a77cb4b0a.jpg" alt="avatar">
+
+    <!-- chữ gõ -->
+    <div id="typing"></div>
+
+    <div class="btns">
+        <button class="btn tiktok" onclick="window.open('https://www.tiktok.com/@_vantu2104cc?_r=1&_t=ZS-92A05Ewms6R','_blank')">TikTok</button>
+
+        <button class="btn facebook" onclick="window.open('https://www.facebook.com/share/1FDBydyGmg/','_blank')">Facebook</button>
+    </div>
+
+    <!-- Các khung mô tả giống style -->
+    <div class="labels" aria-label="mô tả">
+        <div class="label super">Siêu cấp đẹp trai</div>
+        <div class="label lot">Đẹp trai lọ nhiều</div>
+        <div class="label bad">Đẹp trai học dốt</div>
+    </div>
+
+</div>
+
+<!-- NHẠC NỀN -->
+<audio autoplay loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_1a1c8bbd62.mp3?filename=romantic-lofi-112191.mp3" type="audio/mp3">
+</audio>
+
+<!-- JS chữ gõ -->
+<script>
+let text = "Nguyễn Văn Tú😝... 😌✨";
+let index = 0;
+
+function type() {
+    document.getElementById("typing").innerHTML = text.slice(0, index);
+    index++;
+    if (index <= text.length) {
+        setTimeout(type, 120);
+    }
+}
+type();
+</script>
+
+</body>
+</html>
